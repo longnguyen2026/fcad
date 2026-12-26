@@ -131,7 +131,7 @@ if ! ask_yes_no "Tải và cài đặt mới fcad ${VERSION} không?"; then
 fi
 
 log_info "Đang tải ${DEB_NAME}..."
-if command -v curl >/dev/null 2>&1; thenfcad
+if command -v curl >/dev/null 2>&1; then
     curl -fL --progress-bar "$DEB_URL" -o "$TMP_DEB"
 elif command -v wget >/dev/null 2>&1; then
     wget -q --show-progress "$DEB_URL" -O "$TMP_DEB"
