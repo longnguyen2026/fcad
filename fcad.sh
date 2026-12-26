@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Bản này có themes và icon 3D
-VERSION="1.18.0"
-TAG="dramail"
-DEB_NAME="dramail_${VERSION}_amd64.deb"
+VERSION="0.22.1"
+TAG="fcad"
+DEB_NAME="fcad_${VERSION}_amd64.deb"
 DEB_URL="https://github.com/longnguyen2026/dramail/releases/download/${TAG}/${DEB_NAME}"
 
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/dramail-install.XXXXXX")"
