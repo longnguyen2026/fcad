@@ -4,9 +4,9 @@ set -euo pipefail
 VERSION="0.22.1"
 TAG="fcad"
 DEB_NAME="fcad_${VERSION}_amd64.deb"
-DEB_URL="https://github.com/longnguyen2026/dramail/releases/download/${TAG}/${DEB_NAME}"
+DEB_URL="https://github.com/longnguyen2026/fcad/releases/download/${TAG}/${DEB_NAME}"
 
-TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/dramail-install.XXXXXX")"
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/fcad-install.XXXXXX")"
 TMP_DEB="${TMP_DIR}/${DEB_NAME}"
 
 log_info() { echo -e "\033[1;34m[INFO]\033[0m $*"; }
@@ -50,10 +50,10 @@ detect_installed() {
 
     while IFS=$'\t' read -r pkg ver; do
         [[ -n "$pkg" ]] && INSTALLED_PKGS+=("${pkg}:${ver}")
-    done < <(dpkg-query -W -f='${Status}\t${Package}\t${Version}\n' 'dramail*' 'mailcraft*' 2>/dev/null \
+    done < <(dpkg-query -W -f='${Status}\t${Package}\t${Version}\n' 'fcad*' 'cadcraft*' 2>/dev/null \
         | awk -F'\t' '$1 == "install ok installed" {print $2 "\t" $3}')
 
-    for bin_path in /usr/bin/dramail /usr/local/bin/dramail /usr/bin/mailcraft /usr/local/bin/mailcraft; do
+    for bin_path in /usr/bin/fcad /usr/local/bin/fcad /usr/bin/cadcraft /usr/local/bin/cadcraft; do
         if [[ -e "$bin_path" ]]; then
             INSTALLED_BINS+=("$bin_path")
         fi
@@ -61,11 +61,11 @@ detect_installed() {
 }
 
 remove_installed() {
-    if pgrep -x "dramail" >/dev/null 2>&1 || pgrep -x "mailcraft" >/dev/null 2>&1; then
-        log_warn "Ứng dụng Dramail đang chạy."
+    if pgrep -x "fcad" >/dev/null 2>&1 || pgrep -x "cadcraft" >/dev/null 2>&1; then
+        log_warn "Ứng dụng fcad đang chạy."
         if ask_yes_no "Đóng ứng dụng đang chạy trước khi gỡ?"; then
-            pkill -x "dramail" 2>/dev/null || true
-            pkill -x "mailcraft" 2>/dev/null || true
+            pkill -x "fcad" 2>/dev/null || true
+            pkill -x "cadcraft" 2>/dev/null || true
             sleep 1
         else
             log_err "Vui lòng đóng ứng dụng trước rồi chạy lại script."
@@ -82,7 +82,7 @@ remove_installed() {
         sudo apt-get remove -y "${pkg_names[@]}"
     fi
 
-    for bin_path in /usr/local/bin/dramail /usr/local/bin/mailcraft; do
+    for bin_path in /usr/local/bin/fcad /usr/local/bin/cadcraft; do
         if [[ -e "$bin_path" ]] && ! dpkg -S "$bin_path" >/dev/null 2>&1; then
             sudo rm -f "$bin_path"
         fi
@@ -122,16 +122,16 @@ if (( ${#INSTALLED_PKGS[@]} > 0 || ${#INSTALLED_BINS[@]} > 0 )); then
         log_info "Giữ nguyên bản hiện tại."
     fi
 else
-    log_info "Chưa cài đặt Dramail."
+    log_info "Chưa cài đặt fcad."
 fi
 
-if ! ask_yes_no "Tải và cài đặt mới Dramail ${VERSION} không?"; then
+if ! ask_yes_no "Tải và cài đặt mới fcad ${VERSION} không?"; then
     log_info "Đã hủy."
     exit 0
 fi
 
 log_info "Đang tải ${DEB_NAME}..."
-if command -v curl >/dev/null 2>&1; then
+if command -v curl >/dev/null 2>&1; thenfcad
     curl -fL --progress-bar "$DEB_URL" -o "$TMP_DEB"
 elif command -v wget >/dev/null 2>&1; then
     wget -q --show-progress "$DEB_URL" -O "$TMP_DEB"
@@ -145,4 +145,4 @@ sudo apt-get update -qq
 sudo apt-get install -y "$TMP_DEB"
 refresh_desktop_caches
 
-log_ok "Hoàn tất! Gõ 'dramail' hoặc mở từ menu ứng dụng."
+log_ok "Hoàn tất! Gõ 'fcad' hoặc mở từ menu ứng dụng."
